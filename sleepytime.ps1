@@ -7,7 +7,7 @@ If (-Not ([Security.Principal.WindowsPrincipal] `
     Exit
 }
 
-# --- CREATE NIGHTLY SHUTDOWN TASK ---
+# --- CREATE NIGHTLY SHUTDOWN TASK (RUNS AS SYSTEM) ---
 $action = New-ScheduledTaskAction -Execute "shutdown.exe" -Argument "/s /f"
 $trigger = New-ScheduledTaskTrigger -Daily -At 20:00
 
@@ -15,7 +15,8 @@ Register-ScheduledTask `
     -TaskName "DailyShutdown8PM" `
     -Action $action `
     -Trigger $trigger `
+    -User "SYSTEM" `
     -RunLevel Highest `
     -Force
 
-Write-Host "Nightly 8 PM shutdown task created successfully."
+Write-Host "Nightly 8 PM shutdown task created successfully and assigned to SYSTEM."
